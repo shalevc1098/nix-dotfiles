@@ -33,7 +33,10 @@
     #   inputs.hyprland.follows = "hyprland";
     # };
 
-    matugen.url = "github:InioX/matugen";
+    matugen = {
+      url = "github:InioX/matugen";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     mysecrets = {
       url = "git+ssh://git@github.com/shalevc1098/nix-secrets?shallow=1";
