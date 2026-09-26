@@ -19,6 +19,10 @@ in
       mangohud
     ];
 
+    extraCompatPackages = with pkgs; [
+      proton-ge-bin
+    ];
+
     # presence = {
     #   enable = true;
     #   steamApiKey = steam-config.apiKey;
