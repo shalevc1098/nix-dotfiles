@@ -7,6 +7,7 @@ in
   imports = [ inputs.nix-flatpak.nixosModules.nix-flatpak ];
 
   services.flatpak.enable = true;
+  services.flatpak.update.onActivation = true;
 
   # Auto-install matching Flatpak NVIDIA GL runtime on rebuild
   system.activationScripts.flatpak-nvidia-gl.text = ''
