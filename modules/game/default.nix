@@ -16,7 +16,7 @@
         inputs.nix-gaming.nixosModules.pipewireLowLatency
         # inputs.steam-presence.nixosModules.steam-presence
 
-        # ./aagl/nixos.nix
+        ./aagl/nixos.nix
         ./controller/nixos.nix
         ./rpcs3/nixos.nix
         ./steam/nixos.nix
