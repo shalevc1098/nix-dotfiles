@@ -17,6 +17,9 @@ in
 {
   window_rule =
     [
+      # Apps launch maximized since Hyprland af0d014c (hyprwm/Hyprland#15901)
+      { name = "suppress-maximize-events"; match = { class = ".*"; }; suppress_event = "maximize"; }
+
       # Disable blur for XWayland windows
       { match = { xwayland = true; }; no_blur = true; opacity = "1.0 1.0"; }
 
