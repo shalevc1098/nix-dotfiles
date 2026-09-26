@@ -3,6 +3,7 @@
     imports = [
       ./minecraft/home.nix
       ./ppsspp/home.nix
+      ./roblox/home.nix
       ./rpcs3/home.nix
       ./scanmem/home.nix
       ./steam/home.nix
