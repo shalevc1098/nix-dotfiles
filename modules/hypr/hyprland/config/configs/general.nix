@@ -141,6 +141,9 @@
 
     debug = {
       damage_tracking = 0;
+      disable_logs = 0;
+      enable_stdout_logs = 1;
+      colored_stdout_logs = 0;
     };
 
     xwayland = {
