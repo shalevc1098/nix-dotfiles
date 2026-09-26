@@ -2,7 +2,6 @@
 {
   home.packages = with pkgs; [
     gnome-themes-extra  # For color-reload-gtk-module
-    adw-gtk3
   ];
 
   gtk = {
@@ -10,6 +9,11 @@
 
     font.name = "Noto Sans";
     font.size = 10;
+
+    theme = {
+      name = "adw-gtk3-dark";
+      package = pkgs.adw-gtk3;
+    };
 
     gtk4.theme = null;
 

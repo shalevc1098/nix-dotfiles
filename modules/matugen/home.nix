@@ -82,12 +82,10 @@ in
       wallpaper=$(cat "$HOME/.local/state/wallpaper.txt" 2>/dev/null || echo "${./wallpaper.jpg}")
       ${matugen-git}/bin/matugen image "$wallpaper" -t scheme-tonal-spot --source-color-index 0 -m "$mode" >/dev/null
 
-      gsettings set org.gnome.desktop.interface color-scheme "prefer-$mode" || true
+      ${pkgs.dconf}/bin/dconf write /org/gnome/desktop/interface/color-scheme "'prefer-$mode'"
       if [ "$mode" = light ]; then
-        gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3 || true
         plasma-apply-colorscheme MaterialYouLight >/dev/null 2>&1 || true
       else
-        gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3-dark || true
         plasma-apply-colorscheme MaterialYouDark >/dev/null 2>&1 || true
       fi
 
