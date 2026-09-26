@@ -18,6 +18,7 @@ let
     ../../modules/auto-clicker
     ../../modules/awww
     ../../modules/bitwarden-cli
+    ../../modules/blender
     ../../modules/bottles
     ../../modules/cliphist
     ../../modules/dankmaterialshell
