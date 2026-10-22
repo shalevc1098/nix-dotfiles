@@ -14,7 +14,7 @@ let
     for sig in HUP INT TERM; do
       trap 'echo "wrapper got SIG'"$sig"' $(date "+%F %T")" >>"$state/exit.log"' "$sig"
     done
-    Hyprland >"$state/$name" 2>&1
+    HYPRLAND_NO_RT=1 Hyprland >"$state/$name" 2>&1
     echo "exit=$? $(date '+%F %T') $name" >>"$state/exit.log"
   '';
 in
