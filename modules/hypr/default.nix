@@ -5,6 +5,7 @@
       # ./hyprpolkitagent/home.nix
       ./hypridle/home.nix
       ./hyprlock/home.nix
+      ./hyprpicker/home.nix
       # ./hyprpaper/home.nix
     ];
   };
