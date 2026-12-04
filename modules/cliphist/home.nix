@@ -18,7 +18,7 @@
     ];
 
     bind = [
-      (hyprLib.mkBindExec "SUPER + V" "dms ipc call clipboard toggle && exit || pgrep wofi && pkill wofi || cliphist list | wofi --show dmenu --prompt 'Clipboard' | cliphist decode | wl-copy")
+      (hyprLib.mkBindExec "SUPER + V" "noctalia msg panel-toggle clipboard && exit || pgrep wofi && pkill wofi || cliphist list | wofi --show dmenu --prompt 'Clipboard' | cliphist decode | wl-copy")
     ];
   };
 

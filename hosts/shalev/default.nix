@@ -21,7 +21,7 @@ let
     ../../modules/blender
     ../../modules/bottles
     ../../modules/cliphist
-    ../../modules/dankmaterialshell
+    # ../../modules/dankmaterialshell
     ../../modules/desktops
     ../../modules/dev-tools
     ../../modules/docker
@@ -51,7 +51,7 @@ let
     ../../modules/mission-center
     ../../modules/mpv
     ../../modules/network-discovery
-    # ../../modules/noctalia
+    ../../modules/noctalia
     ../../modules/obs-studio
     # ../../modules/ollama
     ../../modules/opencode

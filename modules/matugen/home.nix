@@ -48,6 +48,7 @@ in
       wallpaper=$(${pkgs.coreutils}/bin/readlink -f "$1")
       mode=$(cat "$HOME/.local/state/theme-mode.txt" 2>/dev/null || echo dark)
       ${matugen-git}/bin/matugen image "''${wallpaper}" 1>/dev/null -t scheme-tonal-spot --source-color-index 0 -m "''${mode}"
+      noctalia msg wallpaper-set "''${wallpaper}" >/dev/null 2>&1 || true
 
       if command -v kde-material-you-colors >/dev/null 2>&1; then
         source_color_file="$HOME/.local/state/matugen-source-color.txt"
@@ -147,7 +148,8 @@ in
 
     [templates.noctalia]
     input_path = "${./templates/noctalia/colors.json}"
-    output_path = "~/.config/noctalia/colors.json"
+    output_path = "~/.config/noctalia/palettes/Matugen.json"
+    post_hook = "noctalia msg config-reload || true"
 
     [templates.pywalfox]
     input_path = "${./templates/pywalfox/colors.json}"
