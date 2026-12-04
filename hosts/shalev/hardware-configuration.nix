@@ -95,6 +95,7 @@
     options = [
       "defaults"
       "nofail"
+      "X-fstrim.notrim"
       "windows_names"
       "locale=en_US.utf8"
       "uid=1000"
