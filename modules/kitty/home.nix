@@ -1,6 +1,7 @@
 {
   config,
   hyprLib,
+  pkgs,
   ...
 }:
 {
@@ -92,9 +93,29 @@
       if [ -n "$WAYLAND_DISPLAY" ]; then
           types=$(wl-paste --list-types)
           if grep -q '^image/' <<<"$types"; then
-              ext=$(grep -m1 '^image/' <<<"$types" | cut -d/ -f2 | cut -d';' -f1)
-              file="/tmp/clip_$(date +%s).''${ext}"
-              wl-paste > "$file"
+              type=$(grep -m1 -xE 'image/(png|jpeg|webp|gif)' <<<"$types" || true)
+              if [ -n "$type" ]; then
+                  ext=''${type#image/}
+                  [ "$ext" = jpeg ] && ext=jpg
+                  file="/tmp/clip_$(date +%s).''${ext}"
+                  wl-paste --type "$type" > "$file"
+              else
+                  file="/tmp/clip_$(date +%s).png"
+                  raw=$(mktemp)
+                  trap 'rm -f "$raw"' EXIT
+                  for type in $(grep '^image/' <<<"$types"); do
+                      case "''${type#image/}" in
+                          x-icon|vnd.microsoft.icon|ico|icon|x-ico) hint=ico: ;;
+                          x-tga|x-targa|tga|targa) hint=tga: ;;
+                          *) hint= ;;
+                      esac
+                      wl-paste --type "$type" > "$raw" || continue
+                      frame=$(${pkgs.imagemagick}/bin/magick identify -format '%[fx:w*h] %p\n' "$hint$raw" 2>/dev/null | sort -n | tail -1 | cut -d' ' -f2) || continue
+                      [ -n "$frame" ] || continue
+                      ${pkgs.imagemagick}/bin/magick "$hint$raw[$frame]" "png:$file" 2>/dev/null && break
+                  done
+                  [ -s "$file" ]
+              fi
               printf '%q' "$file" | kitty @ send-text --stdin
           else
               wl-paste --no-newline | kitty @ send-text --stdin
