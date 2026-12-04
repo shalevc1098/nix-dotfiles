@@ -165,8 +165,9 @@ in
     output_path = "~/.local/state/matugen-source-color.txt"
 
     [templates.spicetify]
-    input_path = "${./templates/spicetify/color.ini}"
-    output_path = '~/.config/spicetify/Themes/MaterialYou/color.ini'
+    input_path = "${./templates/spicetify/colors.css}"
+    output_path = "~/.config/spicetify/colors.css"
+    post_hook = "spotify-reload-colors || true"
 
     [templates.wallpaper]
     input_path = "${./templates/wallpaper.txt}"
