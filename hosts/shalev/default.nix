@@ -12,7 +12,7 @@ let
     # Packages
     # ../../modules/ags
     ../../modules/anime
-    # ../../modules/apple
+    ../../modules/apple
     ../../modules/anydesk
     ../../modules/audacity
     ../../modules/auto-clicker
