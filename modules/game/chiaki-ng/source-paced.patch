@@ -1,0 +1,51 @@
+--- a/gui/src/qmlmainwindow.cpp
++++ b/gui/src/qmlmainwindow.cpp
+@@ -2241,6 +2241,10 @@
+ {
+     Q_ASSERT(QThread::currentThread() == render_thread);
+ 
++    static const bool source_paced = qEnvironmentVariableIntValue("CHIAKI_SOURCE_PACED") > 0;
++    static uint64_t paced_last_signature = 0;
++    static uint64_t paced_last_present_us = 0;
++
+     struct RenderActiveGuard {
+         QAtomicInteger<int> &flag;
+         RenderActiveGuard(QAtomicInteger<int> &flag) : flag(flag) { flag.storeRelease(1); }
+@@ -2347,6 +2351,8 @@
+     struct pl_render_params params = *render_params;
+     if (!params.frame_mixer)
+         params.frame_mixer = pl_find_filter_config("oversample", PL_FILTER_FRAME_MIXING);
++    if (source_paced)
++        params.frame_mixer = nullptr;
+ 
+     const bool has_settings = settings != nullptr;
+     const bool apply_display_target = has_settings && stream_session_active.loadAcquire() != 0;
+@@ -2417,6 +2423,28 @@
+     }
+     refreshPendingFrameAge();
+ 
++    if (source_paced && has_video && frame_mix.num_frames > 0
++        && quick_need_sync.loadRelaxed() == 0) {
++        int nearest = 0;
++        for (int i = 1; i < frame_mix.num_frames; i++) {
++            if (fabsf(frame_mix.timestamps[i]) < fabsf(frame_mix.timestamps[nearest]))
++                nearest = i;
++            else
++                break;
++        }
++        const uint64_t signature = frame_mix.signatures[nearest];
++        const uint64_t now_us = chiaki_time_now_monotonic_us();
++        if (signature == paced_last_signature && now_us - paced_last_present_us < 50000) {
++            finalize_render();
++            QMetaObject::invokeMethod(this, [this]() {
++                scheduleUpdate();
++            }, Qt::QueuedConnection);
++            return;
++        }
++        paced_last_signature = signature;
++        paced_last_present_us = now_us;
++    }
++
+     if (render_backend == RenderBackend::OpenGL && quick_need_render.loadRelaxed()) {
+         quick_need_render.storeRelaxed(0);
+         beginFrame();

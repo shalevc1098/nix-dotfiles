@@ -1,6 +1,7 @@
 {
   homeModule = {
     imports = [
+      ./chiaki-ng/home.nix
       ./minecraft/home.nix
       ./ppsspp/home.nix
       ./roblox/home.nix
@@ -17,6 +18,7 @@
         # inputs.steam-presence.nixosModules.steam-presence
 
         ./aagl/nixos.nix
+        ./chiaki-ng/nixos.nix
         ./controller/nixos.nix
         ./rpcs3/nixos.nix
         ./steam/nixos.nix
