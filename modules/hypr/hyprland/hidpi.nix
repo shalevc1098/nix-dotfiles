@@ -9,7 +9,7 @@
     "Xft.lcdfilter" = "lcddefault";
   };
 
-  home.packages = [ pkgs.xorg.xrdb ];
+  home.packages = [ pkgs.xrdb ];
 
   wayland.windowManager.hyprland.settings.on = [
     (hyprLib.mkStartHook [ "xrdb -merge ${config.home.homeDirectory}/.Xresources" ])

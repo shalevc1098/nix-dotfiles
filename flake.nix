@@ -61,10 +61,7 @@
     # };
 
 
-    # noctalia = {
-    #   url = "github:noctalia-dev/noctalia-shell";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
+    noctalia.url = "github:noctalia-dev/noctalia";
 
     dankmaterialshell = {
       url = "github:AvengeMedia/DankMaterialShell";
@@ -107,7 +104,7 @@
           ...
         }:
         {
-          formatter = pkgs.nixfmt-rfc-style;
+          formatter = pkgs.nixfmt;
         };
       flake = {
         nixosConfigurations.shalev = (import ./hosts/shalev) {

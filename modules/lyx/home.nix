@@ -13,13 +13,7 @@
       doCheck = false;
     }))
 
-    (texlive.combine {
-      inherit (texlive)
-        scheme-full
-        collection-xetex
-        collection-langarabic
-        ;
-    })
+    texliveFull
 
     culmus
   ];
