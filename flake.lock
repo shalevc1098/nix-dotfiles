@@ -902,7 +902,7 @@
         "lastModified": 1780057870,
         "narHash": "sha256-ZI5lFPreeheyru22hBJvwkihKrqRCT1umcnsJAxQv8Y=",
         "ref": "refs/heads/master",
-        "rev": "f200b88b5b2698ec160c899f0a7e3a6a2769097b",
+        "rev": "ab5b9cdc54c7855828f76c1dd89e099cd08653d7",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/shalevc1098/nix-secrets"
