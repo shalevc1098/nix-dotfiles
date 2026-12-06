@@ -83,8 +83,8 @@
 
       blur = {
         enabled = true;
-        size = 14;
-        passes = 6;
+        size = 6;
+        passes = 3;
         new_optimizations = true;
         xray = true;
         special = true;
