@@ -6,11 +6,9 @@
   config,
   inputs,
   pkgs,
+  username,
   ...
 }:
-let
-  git-config = import "${inputs.mysecrets}/git-config.nix";
-in
 {
   imports = [
     # Include the results of the hardware scan.
@@ -162,10 +160,16 @@ in
       "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
     ];
     download-buffer-size = 536870912;
-    access-tokens = [
-      "github.com=${git-config.access_token}"
-    ];
   };
+
+  sops.secrets."nix_access_tokens" = {
+    owner = username;
+    mode = "0400";
+  };
+
+  nix.extraOptions = ''
+    !include ${config.sops.secrets."nix_access_tokens".path}
+  '';
 
   # Allow unfree packages
   nixpkgs.config = {
