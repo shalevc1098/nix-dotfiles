@@ -63,6 +63,12 @@
 
     noctalia.url = "github:noctalia-dev/noctalia";
 
+    mochi-shell = {
+      url = "github:shalevc1098/mochi-shell";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.quickshell.follows = "quickshell";
+    };
+
     dankmaterialshell = {
       url = "github:AvengeMedia/DankMaterialShell";
       inputs.nixpkgs.follows = "nixpkgs";

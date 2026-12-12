@@ -896,6 +896,29 @@
         "type": "github"
       }
     },
+    "mochi-shell": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "quickshell": [
+          "quickshell"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797067304,
+        "narHash": "sha256-sbQGxVOHTOx0mhjSHGaSyOiIerQNvA2ycSBYMcKVtLs=",
+        "owner": "shalevc1098",
+        "repo": "mochi-shell",
+        "rev": "56ac6eb9be9e9fc4257cd8803af6b0500157f00a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "shalevc1098",
+        "repo": "mochi-shell",
+        "type": "github"
+      }
+    },
     "mysecrets": {
       "flake": false,
       "locked": {
@@ -1199,6 +1222,7 @@
         "hyprland": "hyprland",
         "hyprlock": "hyprlock",
         "matugen": "matugen",
+        "mochi-shell": "mochi-shell",
         "mysecrets": "mysecrets",
         "nix-flatpak": "nix-flatpak",
         "nix-gaming": "nix-gaming",

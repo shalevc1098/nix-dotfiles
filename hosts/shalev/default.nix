@@ -49,9 +49,10 @@ let
     ../../modules/lyx
     ../../modules/matugen
     ../../modules/mission-center
+    ../../modules/mochi-shell
     ../../modules/mpv
     ../../modules/network-discovery
-    ../../modules/noctalia
+    # ../../modules/noctalia
     ../../modules/obs-studio
     # ../../modules/ollama
     ../../modules/opencode
