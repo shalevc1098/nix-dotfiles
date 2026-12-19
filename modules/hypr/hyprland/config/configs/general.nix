@@ -3,26 +3,24 @@
   monitor = hostMonitors;
 
   curve = [
-    (hyprLib.mkCurve "spring_fast" "bezier" [ [ 0.42 1.804 ] [ 0.21 0.9 ] ])
-    (hyprLib.mkCurve "spring" "bezier" [ [ 0.38 1.353 ] [ 0.22 1 ] ])
-    (hyprLib.mkCurve "spring_slow" "bezier" [ [ 0.39 1.452 ] [ 0.35 0.98 ] ])
+    (hyprLib.mkCurve "emphasized" "bezier" [ [ 0.05 0.7 ] [ 0.1 1 ] ])
     (hyprLib.mkCurve "effects" "bezier" [ [ 0.34 0.8 ] [ 0.34 1 ] ])
     (hyprLib.mkCurve "exit" "bezier" [ [ 0.3 0 ] [ 0.8 0.15 ] ])
   ];
 
   animation = [
-    { leaf = "windows"; enabled = true; speed = 5.4; bezier = "spring"; style = "popin 60%"; }
-    { leaf = "windowsIn"; enabled = true; speed = 5.4; bezier = "spring"; style = "popin 60%"; }
+    { leaf = "windows"; enabled = true; speed = 4.5; bezier = "emphasized"; style = "popin 85%"; }
+    { leaf = "windowsIn"; enabled = true; speed = 4.5; bezier = "emphasized"; style = "popin 85%"; }
     { leaf = "windowsOut"; enabled = true; speed = 2.4; bezier = "exit"; style = "popin 60%"; }
-    { leaf = "windowsMove"; enabled = true; speed = 3.8; bezier = "spring_fast"; }
+    { leaf = "windowsMove"; enabled = true; speed = 4; bezier = "emphasized"; }
     { leaf = "border"; enabled = true; speed = 10; bezier = "default"; }
     { leaf = "fade"; enabled = true; speed = 2.2; bezier = "effects"; }
-    { leaf = "layersIn"; enabled = true; speed = 3.8; bezier = "spring_fast"; style = "slide"; }
+    { leaf = "layersIn"; enabled = true; speed = 4; bezier = "emphasized"; style = "slide"; }
     { leaf = "layersOut"; enabled = true; speed = 2.4; bezier = "exit"; }
     { leaf = "fadeLayersIn"; enabled = true; speed = 2.2; bezier = "effects"; }
     { leaf = "fadeLayersOut"; enabled = true; speed = 1.4; bezier = "exit"; }
-    { leaf = "workspaces"; enabled = true; speed = 7; bezier = "spring_slow"; style = "slide"; }
-    { leaf = "specialWorkspace"; enabled = true; speed = 5.4; bezier = "spring"; style = "slidevert"; }
+    { leaf = "workspaces"; enabled = true; speed = 5; bezier = "emphasized"; style = "slide"; }
+    { leaf = "specialWorkspace"; enabled = true; speed = 4.5; bezier = "emphasized"; style = "slidevert"; }
   ];
 
   config = {
