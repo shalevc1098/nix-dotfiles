@@ -906,11 +906,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797112422,
-        "narHash": "sha256-vmDinxrIOXW9wOwTRscGUoVlkFT9AbkUcI2udxLpMzY=",
+        "lastModified": 1798193417,
+        "narHash": "sha256-rfGgt3Vqnvdo+ECzB+iAJ1ztwTxYzdilfwbGfz65RF8=",
         "owner": "shalevc1098",
         "repo": "mochi-shell",
-        "rev": "076ec2c5acc16500a3858c4cd9b8c9b020e7fdd5",
+        "rev": "d8446a9cc774e0605096fdc76e38fc80303f4d0b",
         "type": "github"
       },
       "original": {
