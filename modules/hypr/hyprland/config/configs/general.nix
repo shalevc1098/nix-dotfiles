@@ -9,18 +9,18 @@
   ];
 
   animation = [
-    { leaf = "windows"; enabled = true; speed = 4.5; bezier = "emphasized"; style = "popin 85%"; }
-    { leaf = "windowsIn"; enabled = true; speed = 4.5; bezier = "emphasized"; style = "popin 85%"; }
+    { leaf = "windows"; enabled = true; speed = 3; bezier = "emphasized"; style = "popin 85%"; }
+    { leaf = "windowsIn"; enabled = true; speed = 3; bezier = "emphasized"; style = "popin 85%"; }
     { leaf = "windowsOut"; enabled = true; speed = 2.4; bezier = "exit"; style = "popin 60%"; }
-    { leaf = "windowsMove"; enabled = true; speed = 4; bezier = "emphasized"; }
+    { leaf = "windowsMove"; enabled = true; speed = 2.5; bezier = "emphasized"; }
     { leaf = "border"; enabled = true; speed = 10; bezier = "default"; }
     { leaf = "fade"; enabled = true; speed = 2.2; bezier = "effects"; }
-    { leaf = "layersIn"; enabled = true; speed = 4; bezier = "emphasized"; style = "slide"; }
+    { leaf = "layersIn"; enabled = true; speed = 2.5; bezier = "emphasized"; style = "slide"; }
     { leaf = "layersOut"; enabled = true; speed = 2.4; bezier = "exit"; }
     { leaf = "fadeLayersIn"; enabled = true; speed = 2.2; bezier = "effects"; }
     { leaf = "fadeLayersOut"; enabled = true; speed = 1.4; bezier = "exit"; }
-    { leaf = "workspaces"; enabled = true; speed = 5; bezier = "emphasized"; style = "slide"; }
-    { leaf = "specialWorkspace"; enabled = true; speed = 4.5; bezier = "emphasized"; style = "slidevert"; }
+    { leaf = "workspaces"; enabled = true; speed = 3.5; bezier = "emphasized"; style = "slide"; }
+    { leaf = "specialWorkspace"; enabled = true; speed = 3; bezier = "emphasized"; style = "slidevert"; }
   ];
 
   config = {
